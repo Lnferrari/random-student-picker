@@ -1,6 +1,6 @@
 import { useEffect, useEffectEvent, useRef, useState, type RefObject } from 'react'
 import type { ScrambleTextHandle } from '../components/ScrambleText.tsx'
-import { randomItem } from '../lib/random.ts'
+import { randomItem, randomOtherItem } from '../lib/random.ts'
 import { getAvailable, type Student } from '../lib/students.ts'
 import { useSounds } from './useSounds.ts'
 
@@ -18,7 +18,7 @@ type UseDrawOptions = {
 
 export function useDraw({ students, displayRef, onPick }: UseDrawOptions) {
   const [phase, setPhase] = useState<Phase>('idle')
-  const rollIndexRef = useRef(0)
+  const rollingRef = useRef<Student>(undefined)
   const { playMusic, pauseMusic, playSuccess } = useSounds()
 
   const available = getAvailable(students)
@@ -38,9 +38,10 @@ export function useDraw({ students, displayRef, onPick }: UseDrawOptions) {
   }
 
   // Effect Events read the latest list, which can be edited while a draw is running.
-  const nextRollingName = useEffectEvent(
-    () => available[rollIndexRef.current++ % available.length]?.name,
-  )
+  const nextRollingName = useEffectEvent(() => {
+    rollingRef.current = randomOtherItem(available, rollingRef.current)
+    return rollingRef.current?.name
+  })
 
   const revealWinner = useEffectEvent(() => {
     const winner = randomItem(available)
