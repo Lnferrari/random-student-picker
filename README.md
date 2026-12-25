@@ -68,7 +68,7 @@ To get a local copy up and running follow these simple steps.
    ```sh
    git clone git@github.com:Lnferrari/random-student-picker.git
    ```
-2. Enter your students in `js/app.js`
+2. Enter your students in `app.js`
    ```JS
    4   const students = [ 'student-1', 'student-2', ...students ]
    ```
