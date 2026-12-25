@@ -44,6 +44,8 @@
 
 ### Built With
 
+React, TypeScript and Vite.
+
 <a href="/">
   <img style="margin: auto;" src="https://raw.githubusercontent.com/sachinverma53121/sachinverma53121/master/icons/html5.png" alt=html5 width="50" height="50"/>
 </a>
@@ -62,20 +64,28 @@
 To get a local copy up and running follow these simple steps.
 
 
+### Prerequisites
+
+Node.js 22.18 or later.
+
 ### Installation
 
-1. Clone the repo
-   ```sh
-   git clone git@github.com:Lnferrari/random-student-picker.git
-   ```
-2. Enter your students in `app.js`
-   ```JS
-   4   const students = [ 'student-1', 'student-2', ...students ]
-   ```
-3. Run `index.html`
-   ```html
-   PICK ONE!
-   ```
+```sh
+git clone git@github.com:Lnferrari/random-student-picker.git
+cd random-student-picker
+npm install
+npm run dev
+```
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm test` | Runs the unit tests |
+| `npm run build` | Checks the types and builds into `dist/` |
+
+### Deployment
+
+Every push to `main` is built and published by GitHub Actions. This needs **Settings > Pages > Source** set to **GitHub Actions**.
 
 
 
@@ -83,9 +93,11 @@ To get a local copy up and running follow these simple steps.
 ## Usage
 
 <p>
-  By clicking the PICK ONE button will select one of the names which after 2.5 seconds will be displayed as well as removed from the list until the application is restarted. This is achieved by pressing on RESET at any time.
+  The list starts empty: open EDIT LIST to add or remove names at any time. Names that have already been selected are shown in gray.
 
-  Ussing the EDIT LIST button will show all the names, differentiating the ones that have already been selected. It is possible to add and/or remove names from the list at any time.
+  Clicking PICK ONE selects one of the names, which is displayed after 2.5 seconds and won't be selected again until you press RESET. RESET makes everyone available again and keeps the list.
+
+  The list is saved in your browser only, and is forgotten after 48 hours without use.
 </p>
 
 </br>
@@ -142,9 +154,9 @@ Distributed under the MIT License.
 
 
 <!-- MARKDOWN LINKS & IMAGES -->
-[main screenshot]: ./assets/main-random-picker.png
-[rp-1.gif]: ./assets/randompicker1.gif
-[rp-2.gif]: ./assets/randompicker2.gif
+[main screenshot]: ./docs/main-random-picker.png
+[rp-1.gif]: ./docs/randompicker1.gif
+[rp-2.gif]: ./docs/randompicker2.gif
 [issues]: https://github.com/Lnferrari/random-student-picker/issues
 [Random student picker]: https://lnferrari.github.io/random-student-picker/
 [linkedin]: https://www.linkedin.com/in/lucasferrari1/
