@@ -1,8 +1,7 @@
-<h1 align='center'>Random Student Picker</h1>
+<h1 align='center'>Random Name Picker</h1>
 </br>
 <p>
-  Random student selector built in an 8bit design with the objective of being the random students selector of our course.
-  It also has the functionality of adding and deleting students from the list in order to be used by anyone.
+  Random name selector with an 8bit design. It started as the student selector of our course, and now anyone can use it with their own list of names.
 </p>
 </br>
 
@@ -71,8 +70,8 @@ Node.js 22.18 or later.
 ### Installation
 
 ```sh
-git clone git@github.com:Lnferrari/random-student-picker.git
-cd random-student-picker
+git clone git@github.com:Lnferrari/random-name-picker.git
+cd random-name-picker
 npm install
 npm run dev
 ```
@@ -142,7 +141,7 @@ Contributions are what make the open source community such an amazing place to l
 
 Lucas Ferrari - [Linkedin][linkedin] - ln.ferrari@hotmail.com
 
-Project Link: [https://lnferrari.github.io/random-student-picker/][Random student picker]
+Project Link: [https://lnferrari.github.io/random-name-picker/][Random name picker]
 
 
 
@@ -157,6 +156,6 @@ Distributed under the MIT License.
 [main screenshot]: ./docs/main-random-picker.png
 [rp-1.gif]: ./docs/randompicker1.gif
 [rp-2.gif]: ./docs/randompicker2.gif
-[issues]: https://github.com/Lnferrari/random-student-picker/issues
-[Random student picker]: https://lnferrari.github.io/random-student-picker/
+[issues]: https://github.com/Lnferrari/random-name-picker/issues
+[Random name picker]: https://lnferrari.github.io/random-name-picker/
 [linkedin]: https://www.linkedin.com/in/lucasferrari1/

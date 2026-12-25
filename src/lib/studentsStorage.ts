@@ -1,6 +1,6 @@
 import type { Student } from './students.ts'
 
-export const STORAGE_KEY = 'random-student-picker:students'
+export const STORAGE_KEY = 'random-name-picker:names'
 /** The list is forgotten after this long without being used. */
 export const MAX_AGE_MS = 48 * 60 * 60 * 1000
 
