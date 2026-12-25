@@ -7,10 +7,6 @@
     font-family: 'Press Start 2P', cursive;
 }
 
-:root {
-    font-size: 62,5%;
-}
-
 body {
     width: 100vw;
     height: 100vh;
@@ -19,6 +15,11 @@ body {
     flex-direction: column;
     align-items: center;
     position: relative;
+}
+
+/* React's mount node must not affect the layout between body and main. */
+#root {
+    display: contents;
 }
 
 /* ----- MAIN STYLES ----- */
@@ -44,12 +45,15 @@ main {
     position: fixed;
 }
 
-#display {
+.display {
+    --font-size: 3.2rem;
+    --side-padding: 20px;
     width: 100%;
     height: 100%;
     margin: 0 auto;
     color: white;
-    font-size: 3.2rem;
+    /* The font is monospaced (1em per character): long names shrink to fit. */
+    font-size: min(var(--font-size), calc((100vw - var(--side-padding)) / var(--chars, 1)));
     text-align: center;
 }
 
@@ -59,8 +63,12 @@ main {
 
 /* ----- LIST of NAMES STYLES ----- */
 
-.list-container {
+.list-container[hidden] {
     display: none;
+}
+
+.list-container {
+    display: inline-block;
     max-width: 340px;
     background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), center / cover no-repeat url('./assets/background.gif');
     margin: 50px auto;
@@ -89,15 +97,39 @@ main {
     display: none;
 }
 
-
-.list div {
+.student-row {
     padding: 2.5px 0;
     display: flex;
     justify-content: space-between;
 }
 
+.student-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.student-name--picked {
+    color: #757575;
+}
+
 .delete {
+    flex-shrink: 0;
+    align-self: flex-start;
+    border: none;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    line-height: 1;
     cursor: pointer;
+}
+
+.delete:focus-visible {
+    outline: 2px solid white;
+}
+
+.icon {
+    display: block;
+    height: 1em;
 }
 
 /* ----- FORM STYLES ----- */
@@ -132,51 +164,8 @@ input {
     justify-content: space-evenly;
 }
 
-#add,
-#close {
+.form-buttons .pixel-button {
     margin: 10px auto 0;
-    box-shadow: inset -4px -4px 0px 0px #4AA52E;
-}
-
-#add:hover,
-#add:focus {
-    background: #76c442;
-    box-shadow: inset -6px -6px 0px 0px #4AA52E;
-}
-
-#add:active {
-    box-shadow: inset 4px 4px 0px 0px #4AA52E;
-}
-
-#add:before,
-#close:before {
-    top: -6px;
-    left: 0;
-    border-top: 6px black solid;
-    border-bottom: 6px black solid;
-}
-
-#add:after,
-#close:after {
-    left: -6px;
-    top: 0;
-    border-left: 6px black solid;
-    border-right: 6px black solid;
-}
-
-#close {
-    background: #E76E55;
-    box-shadow: inset -4px -4px 0px 0px #8C2022;
-}
-
-#close:hover,
-#close:focus {
-    background: #CE372B;
-    box-shadow: inset -6px -6px 0px 0px #8C2022;
-}
-
-#close:active {
-    box-shadow: inset 4px 4px 0px 0px #8C2022;
 }
 
 /* main buttons */
@@ -200,39 +189,37 @@ input {
 .button-wrapper:first-child {
     display: grid;
     grid-template-columns: 0.5fr 1fr;
-    grid-template-areas: 
-    "reset edit";
     gap: 20px;
 }
 
-/* all buttons & pickOne */
+/* reusable pixel button */
 
-button {
+.pixel-button {
     padding: 10px;
-    background: #92CD41;
+    background: var(--color);
     color: white;
     font-weight: bold;
     font-size: 1rem;
     text-align: center;
     text-decoration: none;
-    box-shadow: inset -4px -4px 0px 0px #4AA52E;
+    box-shadow: inset -4px -4px 0px 0px var(--shadow);
     display: inline-block;
     position: relative;
     cursor: pointer;
 }
 
-button:hover,
-button:focus {
-    background: #76c442;
-    box-shadow: inset -6px -6px 0px 0px #4AA52E;
+.pixel-button:hover,
+.pixel-button:focus {
+    background: var(--color-active);
+    box-shadow: inset -6px -6px 0px 0px var(--shadow);
 }
 
-button:active {
-    box-shadow: inset 4px 4px 0px 0px #4AA52E;
+.pixel-button:active {
+    box-shadow: inset 4px 4px 0px 0px var(--shadow);
 }
 
-button:before,
-button:after {
+.pixel-button::before,
+.pixel-button::after {
     content: '';
     position: absolute;
     width: 100%;
@@ -240,63 +227,50 @@ button:after {
     box-sizing: content-box;
 }
 
-button:before {
+.pixel-button::before {
     top: -6px;
     left: 0;
     border-top: 6px black solid;
     border-bottom: 6px black solid;
 }
 
-button:after {
+.pixel-button::after {
     left: -6px;
     top: 0;
     border-left: 6px black solid;
     border-right: 6px black solid;
 }
 
+.pixel-button--primary {
+    --color: #92CD41;
+    --color-active: #76c442;
+    --shadow: #4AA52E;
+}
 
-#pickOne {
+.pixel-button--warning {
+    --color: #F7D51D;
+    --color-active: #F2C409;
+    --shadow: #E59400;
+}
+
+.pixel-button--danger {
+    --color: #E76E55;
+    --color-active: #CE372B;
+    --shadow: #8C2022;
+}
+
+.pixel-button--full {
     width: 100%;
 }
 
-/* reset button */
-
-#reset {
-    grid-area: reset;
-    background: #E76E55;
-    box-shadow: inset -4px -4px 0px 0px #8C2022;
+.pixel-button[aria-disabled='true'] {
+    cursor: not-allowed;
 }
 
-#reset:hover,
-#reset:focus {
-    background: #CE372B;
-    box-shadow: inset -6px -6px 0px 0px #8C2022;
+/* Nobody left to pick. During a draw the button keeps its normal look. */
+.pixel-button[aria-disabled='true'][aria-busy='false'] {
+    opacity: 0.6;
 }
-
-#reset:active {
-    box-shadow: inset 4px 4px 0px 0px #8C2022;
-}
-
-/* edit button */
-
-#edit {
-    grid-area: edit;
-    background: #F7D51D;
-    box-shadow: inset -4px -4px 0px 0px #E59400;
-}
-
-#edit:hover,
-#edit:focus {
-    background: #F2C409;
-    box-shadow: inset -6px -6px 0px 0px #E59400;
-}
-#edit:active {
-    box-shadow: inset 4px 4px 0px 0px #E59400;
-}
-
-/* pick one button */
-
-
 
 /* ----- MEDIA QUERIES ----- */
 @media screen and (max-width: 500px) {
@@ -305,9 +279,10 @@ button:after {
         padding: 2px;
     }
 
-    #display {
+    .display {
+        --font-size: 1.9rem;
+        --side-padding: 4px;
         width: max-content;
-        font-size: 1.9rem;
     }
 
     .buttons {
@@ -316,7 +291,7 @@ button:after {
         margin-top: 200px;
     }
 
-    button {
+    .pixel-button {
         padding: 7px;
         font-size: 0.75rem;
     }
